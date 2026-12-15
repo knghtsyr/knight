@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+data/
+# The Thmanyah licence forbids sharing the font files themselves.
+web/fonts/

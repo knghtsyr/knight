@@ -1,0 +1,22 @@
+[
+  {"id": 1, "set": "tune", "query": "كيف بعمل لوب بالبايثون", "pages": ["https://harmash.com/tutorials/python/loops", "https://docs.python.org/3/tutorial/controlflow.html"]},
+  {"id": 2, "set": "final", "query": "كيف برتب list من الصغير للكبير ببايثون", "pages": ["https://docs.python.org/3/howto/sorting.html", "https://harmash.com/tutorials/python/lists", "https://docs.python.org/3/tutorial/datastructures.html"]},
+  {"id": 3, "set": "tune", "query": "شو الفرق بين let و var بجافاسكربت", "pages": ["https://ar.javascript.info/var", "https://harmash.com/tutorials/javascript/variables"]},
+  {"id": 4, "set": "tune", "query": "كيف بمسح جدول من الداتابيس", "pages": ["https://harmash.com/tutorials/sql/drop-table"]},
+  {"id": 5, "set": "tune", "query": "how to read a csv file in python", "pages": ["https://docs.python.org/3/library/csv.html"]},
+  {"id": 6, "set": "tune", "query": "كيف بغير لون الكتابة ب css", "pages": ["https://harmash.com/tutorials/css/text", "https://harmash.com/tutorials/css/colors"]},
+  {"id": 7, "set": "tune", "query": "شو يعني دالة بتنادي حالها recursion", "pages": ["https://ar.javascript.info/recursion", "https://ar.wikipedia.org/wiki/عودية"]},
+  {"id": 8, "set": "tune", "query": "كيف بفتح ملف json ببايثون", "pages": ["https://docs.python.org/3/library/json.html", "https://docs.python.org/3/tutorial/inputoutput.html"]},
+  {"id": 9, "set": "tune", "query": "كيف بمسك الاخطاء بالجافا مشان ما يوقف البرنامج", "pages": ["https://harmash.com/tutorials/java/exceptions"]},
+  {"id": 10, "set": "tune", "query": "كيف بعمل commit ب git", "pages": ["https://harmash.com/tutorials/git/git-commit"]},
+  {"id": 11, "set": "tune", "query": "ما هي القائمة المتصلة ومم تتكون العقدة", "pages": ["https://ar.wikipedia.org/wiki/قائمة_متصلة"]},
+  {"id": 12, "set": "final", "query": "python run another program and get its output", "pages": ["https://docs.python.org/3/library/subprocess.html"]},
+  {"id": 13, "set": "final", "query": "كيف بحط صورة بصفحة html", "pages": ["https://harmash.com/tutorials/html/images"]},
+  {"id": 14, "set": "final", "query": "شو هو ال closure بجافاسكربت", "pages": ["https://ar.javascript.info/closure"]},
+  {"id": 15, "set": "final", "query": "كيف بعمل virtual environment لمشروع بايثون", "pages": ["https://docs.python.org/3/library/venv.html", "https://docs.python.org/3/tutorial/venv.html"]},
+  {"id": 16, "set": "final", "query": "كيف بعطي صلاحيات لملف ب linux", "pages": ["https://harmash.com/tutorials/linux/file-permissions"]},
+  {"id": 17, "set": "final", "query": "كيف بستنى نتيجة promise قبل ما كمل الكود", "pages": ["https://ar.javascript.info/async-await", "https://ar.javascript.info/promise-basics"]},
+  {"id": 18, "set": "tune", "query": "خوارزمية سريعة للبحث عن عنصر في مصفوفة مرتبة", "pages": ["https://ar.wikipedia.org/wiki/بحث_اثناني"]},
+  {"id": 19, "set": "final", "query": "measure how long my python code takes to run", "pages": ["https://docs.python.org/3/library/timeit.html"]},
+  {"id": 20, "set": "tune", "query": "كيف الهكر بيخترق موقع عن طريق sql", "pages": ["https://ar.wikipedia.org/wiki/حقن_النصوص_البرمجية_للغة_الاستعلامات_المهيكلة"]}
+]

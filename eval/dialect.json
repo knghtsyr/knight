@@ -1,0 +1,18 @@
+[
+  {"id": 1, "set": "tune", "query": "قديش بعد القمر عن الارض", "pages": ["https://ar.wikipedia.org/wiki/القمر", "https://spaceplace.nasa.gov/moon-distance/en"]},
+  {"id": 2, "set": "final", "query": "كيف بيطلع قوس قزح", "pages": ["https://ar.wikipedia.org/wiki/قوس_قزح"]},
+  {"id": 3, "set": "tune", "query": "ليش بيصير مد وجزر بالبحر", "pages": ["https://ar.wikipedia.org/wiki/مد_وجزر", "https://mawdoo3.com/تعريف_المد_والجزر", "https://oceanservice.noaa.gov/facts/oceanfacts-tidescurrents.html"]},
+  {"id": 4, "set": "final", "query": "شو هو البركان وكيف بيثور", "pages": ["https://ar.wikipedia.org/wiki/بركان"]},
+  {"id": 5, "set": "tune", "query": "شو بيعمل الدخان بالصحة", "pages": ["https://www.who.int/ar/news-room/fact-sheets/detail/tobacco"]},
+  {"id": 6, "set": "final", "query": "شو اعراض السكري", "pages": ["https://ar.wikipedia.org/wiki/السكري"]},
+  {"id": 7, "set": "tune", "query": "كيف بيتشكل التلج", "pages": ["https://ar.wikipedia.org/wiki/ثلج"]},
+  {"id": 8, "set": "final", "query": "وين الصحرا الكبرى", "pages": ["https://ar.wikipedia.org/wiki/الصحراء_الكبرى"]},
+  {"id": 9, "set": "tune", "query": "ليش السما زرقا", "pages": ["https://mawdoo3.com/لماذا_لون_السماء_أزرق", "https://spaceplace.nasa.gov/blue-sky/en"]},
+  {"id": 10, "set": "final", "query": "شو ترتيب فصول السنة", "pages": ["https://mawdoo3.com/ترتيب_الفصول_الاربعة", "https://mawdoo3.com/ترتيب_فصول_السنة_الأربعة", "https://weather.metoffice.gov.uk/learn-about/weather/seasons"]},
+  {"id": 11, "set": "tune", "query": "في مي عالمريخ", "pages": ["https://ar.wikipedia.org/wiki/المريخ"]},
+  {"id": 12, "set": "final", "query": "كيف بتنعدي الانفلونزا", "pages": ["https://www.who.int/ar/news-room/fact-sheets/detail/influenza-(seasonal)"]},
+  {"id": 13, "set": "tune", "query": "اكبر بركان بالدنيا", "pages": ["https://mawdoo3.com/أكبر_بركان_في_العالم"]},
+  {"id": 14, "set": "final", "query": "ليش القمر بيتغير شكله", "pages": ["https://spaceplace.nasa.gov/moon-phases/en", "https://ar.wikipedia.org/wiki/القمر"]},
+  {"id": 15, "set": "tune", "query": "كيف بنزّل جيت عالويندوز", "pages": ["https://harmash.com/tutorials/git/installation/windows"]},
+  {"id": 16, "set": "final", "query": "ليش بيطلع ضباب الصبح", "pages": ["https://ar.wikipedia.org/wiki/ضباب"]}
+]

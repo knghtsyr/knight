@@ -1,0 +1,18 @@
+[
+  {"id": 1, "set": "tune", "query": "شو عاصمة تركيا", "pages": ["https://mawdoo3.com/ما_هي_عاصمة_تركيا", "https://ar.wikipedia.org/wiki/تركيا", "https://ar.wikipedia.org/wiki/أنقرة"]},
+  {"id": 2, "set": "tune", "query": "كم قارة في بالعالم", "pages": ["https://mawdoo3.com/كم_عدد_قارات_العالم", "https://mawdoo3.com/ما_هي_القارات_السبع", "https://ar.wikipedia.org/wiki/قارة"]},
+  {"id": 3, "set": "tune", "query": "ليش السما لونها ازرق", "pages": ["https://mawdoo3.com/لماذا_لون_السماء_أزرق", "https://spaceplace.nasa.gov/blue-sky/en"]},
+  {"id": 4, "set": "tune", "query": "شو اطول نهر بالعالم", "pages": ["https://mawdoo3.com/ما_هو_أطول_نهر_في_العالم", "https://mawdoo3.com/أطول_انهار_العالم", "https://ar.wikipedia.org/wiki/نهر_النيل"]},
+  {"id": 5, "set": "tune", "query": "كيف بيصير الزلزال", "pages": ["https://mawdoo3.com/كيف_يحدث_الزلزال", "https://mawdoo3.com/أسباب_حدوث_الزلازل", "https://mawdoo3.com/بحث_عن_الزلازل", "https://ar.wikipedia.org/wiki/زلزال"]},
+  {"id": 6, "set": "tune", "query": "وين بتقع جزيرة سقطرى", "pages": ["https://mawdoo3.com/أين_تقع_جزيرة_سقطرى"]},
+  {"id": 7, "set": "tune", "query": "شو الفرق بين البرق والرعد", "pages": ["https://mawdoo3.com/الفرق_بين_البرق_والرعد"]},
+  {"id": 8, "set": "tune", "query": "كيف بينزل المطر", "pages": ["https://mawdoo3.com/كيف_يتكون_المطر", "https://ar.wikipedia.org/wiki/مطر"]},
+  {"id": 9, "set": "tune", "query": "شو اكبر دولة بالعالم من حيث المساحة", "pages": ["https://mawdoo3.com/ترتيب_الدول_حسب_المساحة"]},
+  {"id": 10, "set": "tune", "query": "اعراض ارتفاع ضغط الدم", "pages": ["https://www.who.int/ar/news-room/fact-sheets/detail/hypertension"]},
+  {"id": 11, "set": "tune", "query": "what is a heatwave", "pages": ["https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/heatwave"]},
+  {"id": 12, "set": "tune", "query": "how do hurricanes form", "pages": ["https://oceanservice.noaa.gov/facts/how-hurricanes-form.html"]},
+  {"id": 13, "set": "tune", "query": "كم مرة فازت البرازيل بكاس العالم", "pages": ["https://ar.wikipedia.org/wiki/كأس_العالم"]},
+  {"id": 14, "set": "tune", "query": "مين هو ابن بطوطة", "pages": ["https://ar.wikipedia.org/wiki/ابن_بطوطة"]},
+  {"id": 15, "set": "tune", "query": "ليش بيصير كسوف الشمس", "pages": ["https://mawdoo3.com/ما_هو_كسوف_الشمس", "https://ar.wikipedia.org/wiki/كسوف_الشمس", "https://mawdoo3.com/الفرق_بين_الخسوف_والكسوف"]},
+  {"id": 16, "set": "tune", "query": "قديش عدد سكان مصر", "pages": ["https://ar.wikipedia.org/wiki/مصر"]}
+]

@@ -1,0 +1,20 @@
+# Whole sites about weather, geography, science and health: some pages from each.
+#   python -m knight.spider --from topics/sites.txt --pages 40
+
+# Weather and the sea
+https://weather.metoffice.gov.uk/learn-about/weather/
+https://oceanservice.noaa.gov/facts/
+
+# Space, science and health
+https://spaceplace.nasa.gov/
+https://nasainarabic.net/main/articles/
+https://www.who.int/ar/news-room/fact-sheets/
+
+# Countries, capitals and nature, from lists of articles in Arabic
+https://mawdoo3.com/تصنيف:حول_العالم
+https://mawdoo3.com/تصنيف:عواصم
+https://mawdoo3.com/تصنيف:جزر_وقارات
+https://mawdoo3.com/تصنيف:ظواهر_طبيعية
+https://mawdoo3.com/تصنيف:جغرافيا
+https://mawdoo3.com/تصنيف:علوم_الأرض
+https://mawdoo3.com/تصنيف:بحار_ومحيطات

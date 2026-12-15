@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 712" role="img" aria-label="طريق المعلومة: من المواقع للفهرس، ومن السؤال لصفحة النتائج">
+<style>
+text { font-family: "Segoe UI", Tahoma, Arial, sans-serif; text-anchor: middle; direction: rtl; unicode-bidi: plaintext; fill: #f3ebd8 }
+.t { font-size: 18px; font-weight: 700 } .n { font-size: 13.5px; fill: #b3c4b0 } .f { font: 12px Consolas, monospace; direction: ltr; fill: #dfb95f }
+.lane { fill: #0f2a1e } .h { font-size: 17px; font-weight: 700; text-anchor: start } .s { font-size: 13.5px; fill: #b3c4b0 }
+.box rect { fill: #163b2a; stroke: #2f5c48; stroke-width: 1.5 } .key rect { stroke: #dfb95f; stroke-width: 2 }
+.line { fill: none; stroke: #b3c4b0; stroke-width: 2 } .line.same { stroke: #dfb95f; stroke-dasharray: 2 5 }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b3c4b0"/></marker></defs>
+<rect width="1250" height="712" fill="#0b2318"/>
+<rect class="lane" x="14" y="14" width="1222" height="306" rx="12"/><rect class="lane" x="14" y="366" width="1222" height="332" rx="12"/>
+<text class="h" x="1210" y="50">1. التجهيز: مرة وحدة</text><text class="h" x="1210" y="402">2. البحث: مع كل سؤال</text>
+<g class="box "><rect x="1020" y="212" width="190" height="84" rx="8"/><text class="t" x="1115.0" y="240">المواقع الأربعة</text><text class="n" x="1115.0" y="261">وأي موقع بتزيده</text><text class="f" x="1115.0" y="282">sites.py, spider.py</text></g>
+<g class="box "><rect x="780" y="212" width="190" height="84" rx="8"/><text class="t" x="875.0" y="240">الزاحف</text><text class="n" x="875.0" y="261">طلب بالثانية لكل موقع</text><text class="f" x="875.0" y="282">knight/crawler.py</text></g>
+<g class="box "><rect x="540" y="212" width="190" height="84" rx="8"/><text class="t" x="635.0" y="240">استخراج النص</text><text class="n" x="635.0" y="261">500 صفحة نظيفة</text><text class="f" x="635.0" y="282">knight/extract.py</text></g>
+<g class="box key"><rect x="300" y="212" width="190" height="84" rx="8"/><text class="t" x="395.0" y="240">معالجة الكلمات</text><text class="n" x="395.0" y="261">لوب = حلقة = loop</text><text class="f" x="395.0" y="282">knight/text.py</text></g>
+<g class="box "><rect x="60" y="212" width="190" height="84" rx="8"/><text class="t" x="155.0" y="240">الفهرس المعكوس</text><text class="n" x="155.0" y="261">كل كلمة ووين موجودة</text><text class="f" x="155.0" y="282">knight/index.py</text></g>
+<g class="box "><rect x="1020" y="424" width="190" height="84" rx="8"/><text class="t" x="1115.0" y="452">سؤالك</text><text class="n" x="1115.0" y="473">باللهجة أو مخلوط</text><text class="f" x="1115.0" y="494">web/</text></g>
+<g class="box key"><rect x="300" y="424" width="190" height="84" rx="8"/><text class="t" x="395.0" y="452">معالجة الكلمات</text><text class="n" x="395.0" y="473">وبتتجاهل: كيف، شو</text><text class="f" x="395.0" y="494">knight/text.py</text></g>
+<g class="box "><rect x="60" y="424" width="190" height="84" rx="8"/><text class="t" x="155.0" y="452">ترتيب BM25</text><text class="n" x="155.0" y="473">علامة لكل صفحة</text><text class="f" x="155.0" y="494">knight/search.py</text></g>
+<g class="box "><rect x="540" y="584" width="190" height="84" rx="8"/><text class="t" x="635.0" y="612">المقتطف والشرح</text><text class="n" x="635.0" y="633">ليش هالنتيجة؟</text><text class="f" x="635.0" y="654">knight/snippet.py</text></g>
+<g class="box "><rect x="1020" y="584" width="190" height="84" rx="8"/><text class="t" x="1115.0" y="612">صفحة النتائج</text><text class="n" x="1115.0" y="633">10 نتائج بالصفحة</text><text class="f" x="1115.0" y="654">web/</text></g>
+<path class="line " d="M1020 254.0H979" marker-end="url(#a)"/>
+<path class="line " d="M780 254.0H739" marker-end="url(#a)"/>
+<path class="line " d="M540 254.0H499" marker-end="url(#a)"/>
+<path class="line " d="M300 254.0H259" marker-end="url(#a)"/>
+<path class="line " d="M1020 466.0H499" marker-end="url(#a)"/>
+<path class="line " d="M300 466.0H259" marker-end="url(#a)"/>
+<path class="line " d="M155.0 296V415" marker-end="url(#a)"/>
+<path class="line same" d="M395.0 296V421" marker-end="none"/>
+<path class="line " d="M155.0 508V546H635.0V575" marker-end="url(#a)"/>
+<path class="line " d="M490 626.0H531" marker-end="url(#a)"/>
+<path class="line " d="M730 626.0H1011" marker-end="url(#a)"/>
+<text class="s" x="437.0" y="348">نفس الكود</text>
+</svg>
