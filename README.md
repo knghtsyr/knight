@@ -2,6 +2,8 @@
 
 A search engine built from scratch with pre-Google techniques: a crawler, an inverted index and BM25 ranking, behind a modern interface. It understands Arabic and English, including questions in Levantine Arabic.
 
+**Try it:** [knghtsyr.github.io/knight](https://knghtsyr.github.io/knight/)
+
 [اقرأ بالعربي](README.ar.md)
 
 ## What is Knight?
