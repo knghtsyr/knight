@@ -1,0 +1,283 @@
+/* Amiri (titles) and Markazi Text (text), both under the SIL Open Font License: see fonts/. */
+@font-face { font-family: "Knight Display"; font-weight: 700; font-display: swap; src: url(fonts/amiri-bold-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Knight Display"; font-weight: 700; font-display: swap; src: url(fonts/amiri-bold-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Knight Text"; font-weight: 400 700; font-display: swap; src: url(fonts/markazi-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Knight Text"; font-weight: 400 700; font-display: swap; src: url(fonts/markazi-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --green: #0b2318;
+  --square: #123325;
+  --line: #2f5c48;
+  --ivory: #f3ebd8;
+  --sage: #b3c4b0;
+  --brass: #dfb95f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--green);
+  color: var(--ivory);
+  font: 19px/1.75 "Knight Text", "Segoe UI", Tahoma, sans-serif;
+}
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Brand and search box, shared by both views */
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand img { height: 2.6rem; }
+.brand > span { font: 700 1.8rem/1 "Knight Display", Georgia, serif; letter-spacing: -.015em; }
+.brand b { display: inline-block; transform-origin: 50% 86%; } /* at the line they stand on */
+/* The dot of the "i" is a brass square of the board. */
+.i { position: relative; }
+.i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: .8em;
+  width: .135em;
+  height: .135em;
+  background: var(--brass);
+  opacity: var(--dot-opacity, 1);
+  translate: -50% var(--dot-y, 0);
+  rotate: calc(45deg + var(--dot-turn, 0deg));
+}
+form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: .45rem;
+  padding-inline-start: 1.35rem;
+  background: rgb(18 51 37 / .88);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  transition: border-color .2s, box-shadow .2s;
+}
+form:focus-within { border-color: #79c69d; box-shadow: 0 0 0 1px #79c69d, 0 0 38px rgb(88 190 139 / .22); }
+/* Asking the internet: the box takes the brass of the chip. */
+/* "انطلق": the way out of our own pages. The rider of the opening charges at it. */
+.modes { position: relative; display: flex; justify-content: center; width: 100%; margin-top: 1.15rem; }
+/* On the home page the button hides below the window, and only the tip of an arrow shows
+   at the bottom edge. Pressing it brings the button up, high enough for the whole rider. */
+.home .modes { position: fixed; inset-inline: 0; bottom: 0; flex-direction: column; align-items: center; gap: .55rem; margin: 0;
+  padding-bottom: clamp(3.5rem, 11vh, 5.5rem); translate: 0 calc(100% - 1.15rem); transition: translate .55s cubic-bezier(.3, .7, .3, 1); }
+.home .modes.open { translate: 0 0; }
+#peek { display: none; }
+.home #peek { display: grid; place-items: center; width: 3.1rem; height: 1.9rem; padding: 0 0 .25rem; border: 1px solid #3d6e57;
+  border-radius: 1rem 1rem .6rem .6rem; background: rgb(11 35 24 / .85); color: var(--sage); opacity: .7;
+  transition: opacity .3s, color .3s, border-color .3s; }
+.home #peek:hover, .home #peek:focus-visible, .open #peek { opacity: 1; color: var(--brass); border-color: rgb(223 185 95 / .6); }
+#peek svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: rotate .45s cubic-bezier(.3, .7, .3, 1); }
+.open #peek svg { rotate: 180deg; }
+.post { position: relative; }
+.chip.launch {
+  position: relative; height: auto; gap: .8rem; padding: .5rem .55rem .5rem 1.45rem;
+  border-color: #3d6e57; background: linear-gradient(180deg, rgb(25 78 55 / .8), rgb(11 35 24 / .85));
+  box-shadow: inset 0 1px 0 rgb(243 235 216 / .09), 0 10px 28px rgb(0 0 0 / .28);
+  translate: var(--jolt, 0px) 0; transition: border-color .25s, box-shadow .25s, background .25s, scale .12s;
+}
+.chip.launch:hover { border-color: #5d9a7b; box-shadow: inset 0 1px 0 rgb(243 235 216 / .12), 0 12px 32px rgb(0 0 0 / .32); }
+.launch .orb { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid rgb(223 185 95 / .45);
+  border-radius: 50%; background: rgb(223 185 95 / .08); color: var(--brass); }
+.launch .orb svg { width: 1.2rem; height: 1.2rem; stroke: var(--brass); }
+.launch .words { display: grid; text-align: start; line-height: 1.25; }
+.launch b { font: 700 1.12rem/1.3 "Knight Display", Georgia, serif; color: var(--ivory); }
+.launch small { color: var(--sage); font-size: .78rem; }
+.broken .chip.launch { border-color: var(--brass); box-shadow: 0 0 0 3px rgb(223 185 95 / .14), 0 0 26px rgb(223 185 95 / .22); }
+.broken .chip.launch b { color: var(--brass); }
+/* Where the lance went in: a flash, then a crack that heals slowly. */
+.chip.launch::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px rgb(255 236 180 / var(--flash, 0)), 0 0 34px rgb(255 214 120 / calc(var(--flash, 0) * .8)); }
+.chip.launch::after { content: ""; position: absolute; inset-block: -6px; inset-inline-start: -8px; width: 3.4rem; pointer-events: none;
+  opacity: var(--crack, 0);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 30 L44 27 L36 33 L24 29 L14 36 M44 27 L38 16 L30 12 M36 33 L33 45 L25 51 M24 29 L18 20 M58 30 L48 38 L46 48' stroke='%230b2318' stroke-width='4'/%3E%3Cpath d='M58 30 L44 27 L36 33 L24 29 L14 36 M44 27 L38 16 L30 12 M36 33 L33 45 L25 51 M24 29 L18 20 M58 30 L48 38 L46 48' stroke='%23dfb95f' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; }
+#joust { position: absolute; bottom: -11rem; left: calc(50% - 50vw); width: 100vw; height: 20rem; pointer-events: none; }
+.results #joust { display: none; }
+.results .modes { display: none; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: .2rem 1rem;
+  border: 0;
+  background: none;
+  line-height: 2.2; /* room for the dots below the letters */
+  text-align: right;
+}
+input:focus-visible { outline: none; } /* the whole pill lights up instead */
+input::placeholder { color: #9db3a2; overflow: visible; opacity: 1; }
+input::-webkit-search-cancel-button { display: none; }
+form svg { flex: none; width: 1.3rem; fill: none; stroke: var(--sage); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+form button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+form button:hover { background: var(--brass); }
+form button svg { stroke: var(--green); stroke-width: 2.4; }
+
+/* Home: one centred column over a faint chess board */
+.home {
+  overflow-x: clip; /* the stage is as wide as the window */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: radial-gradient(ellipse 60rem 34rem at 50% 42%, #174a34, transparent 72%) var(--green);
+}
+.home header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: min(100%, 38rem);
+  padding: 1.5rem 1.15rem 21vh;
+}
+#tactics {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  filter: blur(2.5px);
+  /* Clear in the middle, where the text is. */
+  mask-image: radial-gradient(ellipse 48% 62% at center, transparent 45%, #000 100%);
+}
+/* The name with the piece next to it, sized in em. The stage lies over both, as wide as
+   the window, and draws the piece itself, so the image only keeps its place. */
+.lockup { display: contents; }
+.home .lockup {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin-bottom: clamp(2.2rem, 7vh, 3.6rem); /* room between the name and the search box */
+  font-size: clamp(2.7rem, min(13.4vw, 10vh), 4.3rem);
+}
+.home .brand { align-items: flex-end; gap: .34em; font-size: 1em; }
+.home .brand img { height: 1.1em; margin-bottom: .08em; visibility: hidden; }
+.home .brand > span { font-size: 1em; }
+.home:not([data-ready]) .brand { opacity: 0; } /* not before the opening can start */
+#stage {
+  position: absolute;
+  bottom: -.55em;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 4.7em;
+  pointer-events: none;
+}
+#motion { position: absolute; right: calc(50% - 2.45em); bottom: 0; width: 1em; height: 1.2em; padding: 0; border: 0; border-radius: 12px; background: none; }
+
+
+/* Results */
+.results header {
+  border-bottom: 1px solid #1d4433;
+  display: grid;
+  grid-template-columns: auto minmax(0, 40rem);
+  align-items: center;
+  gap: 1.75rem;
+  justify-content: start;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+  background: var(--square);
+}
+.results :is(#tactics, #stage, #motion) { display: none; }
+/* The results start where the search box starts, as one column under it. */
+main { max-width: calc(44rem + var(--lead, 3rem)); padding: 1.4rem clamp(1rem, 4vw, 3rem) 4rem; padding-inline-start: var(--lead, clamp(1rem, 4vw, 3rem)); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; }
+nav { display: flex; }
+/* A chip: a pill with an outline, as the button at the bottom of the home page. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  height: 2.35rem;
+  padding: 0 1.05rem 0 .9rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgb(18 51 37 / .7);
+  color: var(--sage);
+  font-size: .93rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color .25s, border-color .25s, color .25s, box-shadow .25s, scale .12s;
+}
+.chip svg { flex: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: scale .35s cubic-bezier(.3, 1.8, .5, 1), stroke .25s; }
+.chip:hover { border-color: #4f8a6c; color: var(--ivory); }
+.chip:active { scale: .96; }
+/* The language of the results: one control of three parts, and the chosen part is filled. */
+nav { gap: 0; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: rgb(18 51 37 / .7); }
+nav button { padding: .3rem 1rem; border: 0; border-radius: 99px; background: none; color: var(--sage); font-size: .93rem; line-height: 1.5; transition: background-color .2s, color .2s; }
+nav button:hover { color: var(--ivory); }
+nav [aria-pressed="true"] { background: #1f4d39; color: var(--ivory); box-shadow: inset 0 0 0 1px #2f6a4f; }
+#status { margin: 1rem 0 0; color: var(--sage); font-size: .92rem; }
+#results { margin: 0; padding: 0; list-style: none; }
+#results.stale { opacity: .5; }
+#results li[dir="rtl"] > * { text-align: right; }
+#results li[dir="ltr"] > * { text-align: left; }
+#results:not(.stale) li { animation: land .42s calc(var(--i) * 45ms) cubic-bezier(.3, .7, .3, 1) backwards; }
+/* Each result lands like a knight: down first, then across. */
+@keyframes land {
+  from { opacity: 0; translate: 18px -14px; }
+  55% { opacity: 1; translate: 18px 0; }
+}
+/* One result: where it is from, its title, the words around the match, then the facts. */
+#results li { padding: 1.25rem 1.3rem 1.1rem; margin: 0 -1.3rem .5rem; border: 1px solid transparent; border-radius: 12px;
+  transition: background .2s, border-color .2s; }
+#results li:hover { background: rgb(18 51 37 / .55); border-color: #1d4433; }
+.source { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: center; font-size: .82rem; line-height: 1.35; }
+.source .badge { grid-row: span 2; }
+.source .site { color: #dfe6d6; font-weight: 600; }
+.source :is(.site, .path) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source .path { color: var(--sage); }
+.badge { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--line);
+  border-radius: 50%; background: var(--square); color: var(--brass); font: 700 .9rem/1 Georgia, serif; }
+#results h2 { margin: .45rem 0 0; font: 700 1.3rem/1.5 "Knight Display", Georgia, serif; }
+#results h2 a { text-decoration: none; }
+#results h2 a:hover { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: .25em; }
+.snippet { margin: .35rem 0 .7rem; overflow-wrap: anywhere; color: #dcd8c6; line-height: 1.85; }
+mark { background: none; color: var(--brass); font-weight: 700; }
+.foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem 1.2rem; }
+.facts { display: flex; flex-wrap: wrap; gap: .35rem; }
+.facts > span { padding: .12rem .6rem; border: 1px solid #24503d; border-radius: 99px; color: var(--sage); font-size: .8rem; }
+.facts .old { border-color: #6e5a2b; color: #e2c47e; }
+.foot details { margin-inline-start: auto; }
+.foot details[open] { flex-basis: 100%; }
+.strength { display: inline-flex; align-items: center; gap: .5rem; }
+.rank { display: inline-flex; border: 1px solid var(--line); }
+.rank i { width: .55rem; height: .55rem; background: #123325; }
+.rank i:nth-child(even) { background: #1b4432; }
+.rank .on { background: var(--brass); }
+.rank .on:nth-child(even) { background: #bb9747; }
+summary { display: flex; align-items: center; gap: .6rem; width: fit-content; margin-inline-start: auto; color: var(--sage);
+  font-size: .82rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .ask { text-decoration: underline dotted; text-underline-offset: 3px; }
+summary:hover { color: var(--ivory); }
+.why { margin: .6rem 0 0; padding: .7rem .9rem; border-radius: 8px; background: rgb(11 35 24 / .7); font-size: .88rem; }
+.why p { margin: 0 0 .45rem; color: var(--sage); line-height: 1.7; }
+.why .bars + p { margin: .45rem 0 0; }
+.bars { display: grid; grid-template-columns: max-content minmax(0, 16rem) max-content; align-items: center; gap: .15rem .9rem; }
+.bars i { height: .5rem; background: var(--brass); border-radius: 2px; }
+.bars b { font-weight: 400; font-variant-numeric: tabular-nums; }
+#more { margin-top: 1rem; padding: .6rem 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: none; }
+#more:hover { border-color: var(--brass); }
+
+@media (prefers-reduced-motion: reduce) { #results li { animation: none !important; } }
+@media (max-width: 800px) {
+  .results header { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .results .brand img { height: 2rem; }
+  .results .brand span { font-size: 1.45rem; }
+}
