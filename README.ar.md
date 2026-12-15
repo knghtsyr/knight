@@ -41,6 +41,8 @@
 | [search.py](knight/search.py) | علامة BM25 لكل صفحة |
 | [snippet.py](knight/snippet.py) | بيختار أحسن مقطع من الصفحة ليعرضه تحت العنوان |
 | [server.py](knight/server.py) | بيقدّم صفحة البحث على هاد الجهاز بس |
+| [publish.py](knight/publish.py) | بيبني نسخة من الموقع بملفات جاهزة، لـ GitHub Pages |
+| [engine.js](web/engine.js) | نفس البحث جوّا المتصفح، لما ما في خادم |
 | [evaluate.py](knight/evaluate.py) | بيقيس الدقة على 20 سؤال |
 | [topics](topics) | قوائم عناوين جاهزة للمواضيع العامة |
 | [links.py](knight/links.py) | أهمية الصفحة حسب الروابط. تجربة للقياس، والبحث ما بيستعملها |
@@ -205,6 +207,27 @@ python -m venv .venv
 - **إذا المربع فاضي:** بتروح لصفحة Google الرئيسية.
 - **إذا AI Mode مش متاح ببلدك:** بملف [app.js](web/app.js)، بدالة `google`، شيل `udm: "50"` وبيصير بحث Google العادي.
 
+### النشر على GitHub Pages
+
+GitHub Pages بيعرض ملفات جاهزة بس، وما بيشغّل Python. فـ Knight بيعمل نسخة بتبحث جوّا المتصفح:
+
+</div>
+
+```powershell
+.venv\Scripts\python.exe -m knight.publish --branch
+git push origin gh-pages
+```
+
+<div dir="rtl">
+
+الأمر الأول بيبني الموقع بمجلد `site` وبيحفظه بفرع `gh-pages`، والتاني بيرفعه. بعدها بالمستودع على GitHub: **Settings › Pages › Deploy from a branch**، واختار `gh-pages` و`/ (root)`. ولما تزحف صفحات جديدة، أعد الأمرين.
+
+- **نفس الصفحة:** لما ما في خادم، بتستعمل [engine.js](web/engine.js)، يلي بيعمل نفس خطوات `text.py` و`search.py`.
+- **الفهرس مقطّع لـ 320 ملف صغير:** السؤال بينزّل بس ملفات كلماته، كم كيلوبايت.
+- **نفس النتائج:** الاختبار [test_engine.py](tests/test_engine.py) بيقارن النسختين. على 1731 سؤال، من أسئلة القياس وعناوين الصفحات، الترتيب والعلامات متطابقين.
+- **شو بيطلع للإنترنت:** الفهرس، والعنوان والرابط وأول سطرين من كل صفحة، متل ما كانت محركات التسعينات تعرضها. نص الصفحات بيضل على جهازك، لهيك ما في مقاطع ملوّنة بالنسخة الأونلاين.
+- **Node.js** لازم بس لتشغيل هالاختبار.
+
 </div>
 
 <div dir="rtl">
@@ -325,8 +348,8 @@ python -m venv .venv
 ## المحتوى والخط
 
 - مجلد `data` فيه نسخ من صفحات المواقع، وحقوقها لأصحابها، لهيك مش محفوظ مع الكود.
-- الواجهة بتستعمل خط ثمانية. رخصته بتمنع توزيع ملفاته، فمجلد `web/fonts` كمان مش محفوظ مع الكود. بدونه الصفحة بتشتغل بخط بديل. لترجّعه، نزّله من موقع ثمانية وحط بالمجلد:
-  `thmanyahserifdisplay-Bold.woff2` و`thmanyahseriftext-Regular.woff2` و`thmanyahseriftext-Bold.woff2`
+- الموقع على GitHub Pages فيه الفهرس، والعنوان والرابط وأول سطرين من كل صفحة، بس مش نصها.
+- الخطوط: [Amiri](https://github.com/aliftype/amiri) للعناوين، و[Markazi Text](https://github.com/BornaIz/markazitext) للنصوص. الاتنين برخصة SIL Open Font License، ورخصهم بمجلد `web/fonts`.
 
 </div>
 

@@ -1,5 +1,6 @@
-import { createStage } from "/rider.js";
-import { createTactics } from "/tactics.js";
+import { createStage } from "./rider.js";
+import { createTactics } from "./tactics.js";
+import { createEngine } from "./engine.js";
 
 const $ = (selector) => document.querySelector(selector);
 const input = $("#q"), list = $("#results"), status = $("#status"), more = $("#more");
@@ -14,7 +15,7 @@ const read = () => {
 function go(q, lang) {
   const params = new URLSearchParams({ q });
   if (lang) params.set("lang", lang);
-  history.pushState(null, "", "/?" + params);
+  history.pushState(null, "", "?" + params);
   render();
 }
 
@@ -83,16 +84,35 @@ function card(result) {
       make("details", {}, make("summary", {}, strength(result.score), make("span", { className: "ask" }, "ليش؟")), why)));
 }
 
+// Knight runs two ways: with its Python server (python -m knight.server), or as plain files,
+// as on GitHub Pages, where the page searches the index by itself with engine.js.
+// knight/publish.py marks the page of plain files, so it doesn't ask a server that isn't there.
+const server = document.querySelector('meta[name="knight"][content="static"]') ? Promise.resolve(false) : fetch("api/search?q=").then(
+  (response) => response.ok && response.headers.get("content-type")?.startsWith("application/json"),
+  () => false);
+const engine = createEngine(async (path) => {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+});
+async function ask(q, lang, start, signal) {
+  if (!(await server)) {
+    const data = await engine.answer(q, lang, start);
+    if (signal.aborted) throw new DOMException("A newer search started", "AbortError");
+    return data;
+  }
+  const response = await fetch("api/search?" + new URLSearchParams({ q, lang, start }), { signal });
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+
 async function load(start) {
   const { q, lang } = read();
   request?.abort();
   const mine = (request = new AbortController());
   list.classList.add("stale");
   try {
-    const response = await fetch("/api/search?" + new URLSearchParams({ q, lang, start }),
-      { signal: mine.signal });
-    if (!response.ok) throw new Error(response.status);
-    const data = await response.json();
+    const data = await ask(q, lang, start, mine.signal);
     if (!start) best = data.results[0]?.score || 1;
     const cards = data.results.map(card);
     cards.forEach((element, i) => element.style.setProperty("--i", i));
@@ -110,7 +130,9 @@ async function load(start) {
     if (error.name === "AbortError") return;
     list.replaceChildren();
     more.hidden = true;
-    status.textContent = "الخادم ما رد. تأكد إنه شغّال بالترمنال، وجرب مرة تانية.";
+    status.textContent = (await server)
+      ? "الخادم ما رد. تأكد إنه شغّال بالترمنال، وجرب مرة تانية."
+      : "ما قدرنا نحمّل الفهرس. تأكد من الإنترنت، وجرب مرة تانية.";
   }
   if (request === mine) list.classList.remove("stale");
 }
@@ -212,8 +234,6 @@ calm.addEventListener("change", () => setPaused(calm.matches));
 const resize = () => { stage.resize(); tactics.resize(); };
 new ResizeObserver(resize).observe(document.body);
 document.fonts.ready.then(resize); // the name has another width in its own font
-
-fetch("/api/search?q=").catch(() => { $("#health").hidden = false; });
 
 // --- examples, typed inside the empty search box -------------------------------
 // Searching with the box empty runs the example on show.

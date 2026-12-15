@@ -38,6 +38,7 @@ Knight was developed and tested on Windows 11 with PowerShell. It is plain Pytho
 - Last-modified dates read from the pages themselves
 - Filter results by language
 - A hidden way out to today's search at the bottom of the home page
+- Runs as plain files on GitHub Pages too, searching in the browser
 
 ## Folder Structure
 
@@ -56,10 +57,11 @@ knight/
 │   ├── search.py       # BM25 ranking
 │   ├── snippet.py      # the best passage to show under each title
 │   ├── server.py       # the local web server and its JSON API
+│   ├── publish.py      # builds the site of plain files for GitHub Pages
 │   ├── evaluate.py     # measures accuracy on the question sets
 │   ├── links.py        # PageRank experiment, not used by search
 │   └── sites.py        # the four measured sites
-├── web/                # the search page: HTML, CSS, JavaScript
+├── web/                # the search page; engine.js searches without a server
 ├── eval/               # question sets with their right answers
 ├── topics/             # ready lists of addresses for general topics
 ├── tests/              # unit tests
@@ -74,6 +76,7 @@ knight/
 - Python 3.13
 - About 200 MB of disk space for 1,500 pages
 - An internet connection for crawling
+- Node.js 20 or newer, only to test the search of the browser
 
 ### Setup
 
@@ -135,6 +138,24 @@ New pages show up in search within seconds, without restarting the engine. The s
 # Run the tests
 .venv\Scripts\python.exe -m unittest discover -s tests -t .
 ```
+
+### Publishing on GitHub Pages
+
+GitHub Pages serves plain files and can't run Python, so Knight builds a version that searches in the browser:
+
+```powershell
+# Build the site in site/ and save it as the gh-pages branch
+.venv\Scripts\python.exe -m knight.publish --branch
+
+# Send the branch to GitHub
+git push origin gh-pages
+```
+
+Then, in the repository on GitHub: **Settings › Pages › Deploy from a branch**, choose `gh-pages` and `/ (root)`. Run both commands again after crawling new pages.
+
+The page is the same. Without a server it loads `web/engine.js`, which runs the same steps as `text.py` and `search.py` over the index, cut into 320 small files: a question only downloads the files of its words, a few kilobytes. `tests/test_engine.py` checks that both give the same results; on all 1,731 questions of the evaluation sets and page titles, they match to the ninth decimal.
+
+Only the index goes out, with the title, address and first lines of every page, as the engines of the nineties showed them. The text of the pages stays on your computer, so there are no highlighted passages online.
 
 ## Configuration
 
@@ -248,6 +269,8 @@ These are small sets, and one question is worth 5 to 13 points, so they show a d
 - **unittest** - the tests
 - **HTML, CSS and JavaScript** - the search page, with no framework and no build step
 - **Canvas** - the knight animations
+- **Amiri and Markazi Text** - the fonts, under the SIL Open Font License
+- **Node.js** - only to test the search of the browser against Python
 
 ## Limitations
 
@@ -260,7 +283,8 @@ These are small sets, and one question is worth 5 to 13 points, so they show a d
 ## Content and Fonts
 
 - The crawled pages in `data/` belong to their sites, so they are not in git.
-- The interface uses the Thmanyah fonts. Their license forbids sharing the files, so `web/fonts/` is not in git either, and the page falls back to other fonts without them. To bring them back, download them from Thmanyah and put `thmanyahserifdisplay-Bold.woff2`, `thmanyahseriftext-Regular.woff2` and `thmanyahseriftext-Bold.woff2` in that folder.
+- The site on GitHub Pages has the index, and the title, address and first lines of every page, but not their text.
+- The fonts are [Amiri](https://github.com/aliftype/amiri) for titles and [Markazi Text](https://github.com/BornaIz/markazitext) for text, both under the SIL Open Font License. Their licenses are in `web/fonts/`.
 
 ## Contributing
 

@@ -28,9 +28,11 @@ FILES = {  # only these can be served, so a URL can never reach other files
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/rider.js": ("rider.js", "text/javascript; charset=utf-8"),
     "/tactics.js": ("tactics.js", "text/javascript; charset=utf-8"),
-    "/fonts/display-bold.woff2": ("fonts/thmanyahserifdisplay-Bold.woff2", "font/woff2"),
-    "/fonts/text-regular.woff2": ("fonts/thmanyahseriftext-Regular.woff2", "font/woff2"),
-    "/fonts/text-bold.woff2": ("fonts/thmanyahseriftext-Bold.woff2", "font/woff2"),
+    "/engine.js": ("engine.js", "text/javascript; charset=utf-8"),
+    "/fonts/amiri-bold-arabic.woff2": ("fonts/amiri-bold-arabic.woff2", "font/woff2"),
+    "/fonts/amiri-bold-latin.woff2": ("fonts/amiri-bold-latin.woff2", "font/woff2"),
+    "/fonts/markazi-arabic.woff2": ("fonts/markazi-arabic.woff2", "font/woff2"),
+    "/fonts/markazi-latin.woff2": ("fonts/markazi-latin.woff2", "font/woff2"),
     "/knight.svg": ("knight.svg", "image/svg+xml"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
 }
@@ -114,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
             name, kind = FILES[parts.path]
             try:
                 self.reply(200, (WEB / name).read_bytes(), kind)
-            except FileNotFoundError:  # fonts aren't in git; the page has fallbacks
+            except FileNotFoundError:
                 self.reply(404, b"Not found", "text/plain")
         else:
             self.reply(404, b"Not found", "text/plain")

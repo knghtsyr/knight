@@ -1,6 +1,12 @@
-@font-face { font-family: "Thmanyah Display"; font-weight: 700; font-display: swap; src: url(/fonts/display-bold.woff2) format("woff2"); }
-@font-face { font-family: "Thmanyah Text"; font-weight: 400; font-display: swap; src: url(/fonts/text-regular.woff2) format("woff2"); }
-@font-face { font-family: "Thmanyah Text"; font-weight: 700; font-display: swap; src: url(/fonts/text-bold.woff2) format("woff2"); }
+/* Amiri (titles) and Markazi Text (text), both under the SIL Open Font License: see fonts/. */
+@font-face { font-family: "Knight Display"; font-weight: 700; font-display: swap; src: url(fonts/amiri-bold-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Knight Display"; font-weight: 700; font-display: swap; src: url(fonts/amiri-bold-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Knight Text"; font-weight: 400 700; font-display: swap; src: url(fonts/markazi-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Knight Text"; font-weight: 400 700; font-display: swap; src: url(fonts/markazi-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   --green: #0b2318;
@@ -18,7 +24,7 @@ body {
   min-height: 100vh;
   background: var(--green);
   color: var(--ivory);
-  font: 17px/1.75 "Thmanyah Text", "Segoe UI", Tahoma, sans-serif;
+  font: 19px/1.75 "Knight Text", "Segoe UI", Tahoma, sans-serif;
 }
 a { color: inherit; }
 button, input { font: inherit; color: inherit; }
@@ -29,7 +35,7 @@ button { cursor: pointer; }
 /* Brand and search box, shared by both views */
 .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
 .brand img { height: 2.6rem; }
-.brand > span { font: 700 1.8rem/1 "Thmanyah Display", Georgia, serif; letter-spacing: -.015em; }
+.brand > span { font: 700 1.8rem/1 "Knight Display", Georgia, serif; letter-spacing: -.015em; }
 .brand b { display: inline-block; transform-origin: 50% 86%; } /* at the line they stand on */
 /* The dot of the "i" is a brass square of the board. */
 .i { position: relative; }
@@ -86,7 +92,7 @@ form:focus-within { border-color: #79c69d; box-shadow: 0 0 0 1px #79c69d, 0 0 38
   border-radius: 50%; background: rgb(223 185 95 / .08); color: var(--brass); }
 .launch .orb svg { width: 1.2rem; height: 1.2rem; stroke: var(--brass); }
 .launch .words { display: grid; text-align: start; line-height: 1.25; }
-.launch b { font: 700 1.12rem/1.3 "Thmanyah Display", Georgia, serif; color: var(--ivory); }
+.launch b { font: 700 1.12rem/1.3 "Knight Display", Georgia, serif; color: var(--ivory); }
 .launch small { color: var(--sage); font-size: .78rem; }
 .broken .chip.launch { border-color: var(--brass); box-shadow: 0 0 0 3px rgb(223 185 95 / .14), 0 0 26px rgb(223 185 95 / .22); }
 .broken .chip.launch b { color: var(--brass); }
@@ -105,7 +111,7 @@ input {
   padding: .2rem 1rem;
   border: 0;
   background: none;
-  line-height: 2.2; /* room for the dots below Thmanyah's letters */
+  line-height: 2.2; /* room for the dots below the letters */
   text-align: right;
 }
 input:focus-visible { outline: none; } /* the whole pill lights up instead */
@@ -175,7 +181,6 @@ form button svg { stroke: var(--green); stroke-width: 2.4; }
 }
 #motion { position: absolute; right: calc(50% - 2.45em); bottom: 0; width: 1em; height: 1.2em; padding: 0; border: 0; border-radius: 12px; background: none; }
 
-#health { position: fixed; inset: auto 0 1.2rem; margin: 0; color: #f0a98e; text-align: center; }
 
 /* Results */
 .results header {
@@ -239,7 +244,7 @@ nav [aria-pressed="true"] { background: #1f4d39; color: var(--ivory); box-shadow
 .source .path { color: var(--sage); }
 .badge { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--line);
   border-radius: 50%; background: var(--square); color: var(--brass); font: 700 .9rem/1 Georgia, serif; }
-#results h2 { margin: .45rem 0 0; font: 700 1.3rem/1.5 "Thmanyah Display", Georgia, serif; }
+#results h2 { margin: .45rem 0 0; font: 700 1.3rem/1.5 "Knight Display", Georgia, serif; }
 #results h2 a { text-decoration: none; }
 #results h2 a:hover { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: .25em; }
 .snippet { margin: .35rem 0 .7rem; overflow-wrap: anywhere; color: #dcd8c6; line-height: 1.85; }

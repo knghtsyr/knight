@@ -1,5 +1,7 @@
 .venv/
 __pycache__/
 data/
-# The Thmanyah licence forbids sharing the font files themselves.
-web/fonts/
+# Fonts from an earlier design, whose licence forbids sharing the files.
+web/fonts/thmanyah*
+# Built by knight.publish; it goes to GitHub as the gh-pages branch.
+site/
