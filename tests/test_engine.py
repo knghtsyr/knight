@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from knight.index import Index
-from knight.publish import build_files, shard
+from knight.publish import build_files, shard, unlisted_words
 from knight.search import search
 
 RUNNER = Path(__file__).with_name("engine_runner.mjs")
@@ -67,6 +67,19 @@ class EngineTest(unittest.TestCase):
         for question in ("constructor", "toString __proto__"):
             self.assertEqual(self.answers[QUESTIONS.index(question)]["total"],
                              len(search(self.index, question, limit=None)))
+
+    def test_unlisted_words_stay_out_of_the_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            listed = Path(folder) / "unlisted.txt"
+            listed.write_text("Python\n", encoding="utf-8")
+            pages = [{"url": "https://a.com/1", "title": "Python loops", "site": "a", "lang": "en",
+                      "headings": [], "text": "python loops", "updated": None, "fetched": None}]
+            index = Index.build(pages)
+            build_files(pages, index, Path(folder) / "index", unlisted_words(index, listed))
+            files = "".join(path.read_text(encoding="utf-8")
+                            for kind in ("p", "v") for path in (Path(folder) / "index" / kind).glob("*.json"))
+            self.assertNotIn('"python"', files)
+            self.assertIn('"loops"', files)
 
     def test_shards_match(self):
         done = subprocess.run([NODE, "--input-type=module", "-e",

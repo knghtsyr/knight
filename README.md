@@ -155,7 +155,7 @@ Then, in the repository on GitHub: **Settings › Pages › Deploy from a branch
 
 The page is the same. Without a server it loads `web/engine.js`, which runs the same steps as `text.py` and `search.py` over the index, cut into 320 small files: a question only downloads the files of its words, a few kilobytes. `tests/test_engine.py` checks that both give the same results; on all 1,731 questions of the evaluation sets and page titles, they match to the ninth decimal.
 
-Only the index goes out, with the title, address and first lines of every page, as the engines of the nineties showed them. The text of the pages stays on your computer, so there are no highlighted passages online.
+Only the index goes out, with the title, address and first lines of every page, as the engines of the nineties showed them. The text of the pages stays on your computer, so there are no highlighted passages online. To keep some words out of the published index, write them in `data/unlisted.txt`, one a line; that file is not in git.
 
 ## Configuration
 

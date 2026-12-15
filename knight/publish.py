@@ -29,6 +29,8 @@ from .text import ENDINGS, FRONT, LETTERS, MARKS, SHORTEST
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BRANCH = "gh-pages"
+# Words to keep out of the published index, one a line. It sits in data/, so it is not in git.
+UNLISTED = ROOT / "data" / "unlisted.txt"
 POSTING_FILES = 256    # about 1,100,000 postings: some 25 KB a file
 VOCABULARY_FILES = 64  # about 175,000 words
 
@@ -61,8 +63,17 @@ def text_rules(index):
     }
 
 
-def build_files(pages, index, out):
-    """Writes the index of `pages` into the folder `out`."""
+def unlisted_words(index, path=UNLISTED):
+    """The words of the list, in every form the index may keep them in."""
+    if not path.exists():
+        return set()
+    words = {line.strip().lower() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+    return words | {index.text.form(word) for word in words}
+
+
+def build_files(pages, index, out, unlisted=frozenset()):
+    """Writes the index of `pages` into the folder `out`, without the words of `unlisted`."""
+    left_out = lambda word: word in unlisted or index.text.form(word) in unlisted
     if out.exists():
         shutil.rmtree(out)
     (out / "p").mkdir(parents=True)
@@ -82,6 +93,8 @@ def build_files(pages, index, out):
     # Postings as [page, count, page, count, ...], each page counted from the one before.
     postings = [{} for _ in range(POSTING_FILES)]
     for word, found in index.postings.items():
+        if left_out(word):
+            continue
         flat, last = [], 0
         for doc_id, count in sorted(found):
             flat += [doc_id - last, count]
@@ -92,6 +105,8 @@ def build_files(pages, index, out):
 
     vocabulary = [{} for _ in range(VOCABULARY_FILES)]
     for word, seen in index.text.vocabulary.items():
+        if left_out(word):
+            continue
         vocabulary[shard(word, VOCABULARY_FILES)][word] = seen
     for number, words in enumerate(vocabulary):
         write(out / "v" / f"{number:02x}.json", words)
@@ -118,7 +133,7 @@ def build_site(pages, index, site=SITE):
     for licence in (WEB / "fonts").glob("OFL-*.txt"):
         shutil.copy2(licence, site / "fonts" / licence.name)
     (site / ".nojekyll").write_text("")  # serve the files as they are
-    build_files(pages, index, site / "index")
+    build_files(pages, index, site / "index", unlisted_words(index))
 
 
 def save_branch(site=SITE, branch=BRANCH):
